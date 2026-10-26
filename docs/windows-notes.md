@@ -11,21 +11,101 @@ https://www.freecodecamp.org/news/windows-terminal-themes-color-schemes-powershe
 
 ```json
 {
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": [
+        {
+            "command": {
+                "action": "copy",
+                "singleLine": false
+            },
+            "id": "User.copy.644BA8F2"
+        },
+        {
+            "command": "toggleBroadcastInput",
+            "id": "User.toggleBroadcastInput"
+        },
+        {
+            "command": "paste",
+            "id": "User.paste"
+        },
+        {
+            "command": {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878"
+        },
+        {
+            "command": "find",
+            "id": "User.find"
+        }
+    ],
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{1e8aa151-d9d7-4ba6-909e-c28e3738cd7d}",
+    "keybindings": [
+        {
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        },
+        {
+            "id": "User.paste",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
+        },
+        {
+            "id": "User.toggleBroadcastInput",
+            "keys": "ctrl+shift+b"
+        }
+    ],
+    "launchMode": "default",
+    "newTabMenu": [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
     "profiles": {
         "defaults": {
-            "opacity": 80,
-            "useAcrylic": true,
-            "useAtlasEngine": true,
+            "colorScheme": "One Half Dark",
+            "experimental.retroTerminalEffect": false,
             "font": {
                 "face": "Maple Mono NF CN",
                 "size": 12
             },
-            "experimental.retroTerminalEffect": false
-        }
+            "opacity": 75,
+            "useAcrylic": true,
+            "unfocusedAppearance": {
+                "background": "#202020",
+                "opacity": 85
+            }
+        },
+        "list": [
+            {
+                "commandline": "C:\\Users\\aac\\scoop\\apps\\pwsh\\current\\pwsh.exe",
+                "guid": "{1e8aa151-d9d7-4ba6-909e-c28e3738cd7d}",
+                "hidden": false,
+                "icon": "\ue76e",
+                "name": "PowerShell 7",
+                "startingDirectory": "D:\\Git_Personal\\AI_Workspace"
+            },
+            {
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "Command Prompt"
+            }
+        ]
     },
     "schemes": [
         {
-            "name": "Duotone Dark",
             "background": "#1F1D27",
             "black": "#1F1D27",
             "blue": "#2488FF",
@@ -41,13 +121,16 @@ https://www.freecodecamp.org/news/windows-terminal-themes-color-schemes-powershe
             "cyan": "#6AD7D9",
             "foreground": "#B7A1FF",
             "green": "#2DCD73",
+            "name": "Duotone Dark",
             "purple": "#DE8D40",
             "red": "#D9393E",
             "selectionBackground": "#FFFFFF",
             "white": "#B7A1FF",
             "yellow": "#D9B76E"
         }
-    ]
+    ],
+    "themes": [],
+    "windowingBehavior": "useNew"
 }
 ```
 
@@ -72,6 +155,9 @@ scoop bucket add nerd-fonts
 # 代理配置
 scoop config proxy 127.0.0.1:7777
 scoop config rm proxy
+
+# 切换 jdk/java
+scoop reset corretto25-jdk
 
 ```
 
