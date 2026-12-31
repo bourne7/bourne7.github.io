@@ -1,5 +1,5 @@
 <style type="text/css"> 
-    .markdown-body{font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Tahoma, Arial, sans-serif;} 
+    .markdown-body{font-family: "Helvetica Neue", "PingFang SC", Arial, "Microsoft YaHei", sans-serif;} 
 </style>
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico"> 
 
