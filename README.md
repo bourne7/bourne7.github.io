@@ -10,7 +10,7 @@
 
 使用方法：clone下来本项目，然后cd到本项目里面，执行下面的命令。
 ```
-python blog_generator.py
+python .agents/skills/blog-generator/scripts/blog_generator.py
 ```
 
 即可生成对应的目录了。由于这个脚本比较简陋。生成的 index.md 文件里面：

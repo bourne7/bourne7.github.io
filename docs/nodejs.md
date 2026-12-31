@@ -1,16 +1,19 @@
-# Nodejs 笔记
+# Node.js 笔记
+2026-05-21
 
 ## nvm
 
 nvm 是 node 版本管理工具，可以安装多个版本的 node，切换不同版本的 node。
 
-安装命令
+### 安装 nvm
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 ```
 
-常用命令
+安装脚本：<https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh>
+
+### 常用命令
 
 ```bash
 nvm install --lts        # 安装最新 LTS 版本
@@ -24,24 +27,35 @@ nvm alias default 20     # 设置默认版本
 
 npm 是 Node.js 的默认包管理工具，随 Node.js 一起安装。
 
-常用命令
+### 初始化项目
 
 ```bash
 npm init -y                     # 快速初始化项目
+```
+
+### 安装与卸载依赖
+
+```bash
 npm install <package>           # 安装依赖到 dependencies
 npm install -D <package>        # 安装依赖到 devDependencies
 npm install -g <package>        # 全局安装
 npm uninstall <package>         # 卸载依赖
+```
+
+### 更新依赖与清理缓存
+
+```bash
 npm update                      # 更新所有依赖
 npm list --depth=0              # 查看已安装的顶层依赖
 npm outdated                    # 检查过期依赖
 npm cache clean --force         # 清除缓存
 ```
 
+### 启用全局脚本执行
 
+```bash
 npm config set allow-scripts true -g
-
-
+```
 
 ## npx
 

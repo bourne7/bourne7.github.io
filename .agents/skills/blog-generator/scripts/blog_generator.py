@@ -3,7 +3,8 @@ import re
 from pathlib import Path
 
 
-REPO_ROOT = Path(__file__).resolve().parent
+# The script lives under .agents/skills/blog-generator/scripts/.
+REPO_ROOT = Path(__file__).resolve().parents[4]
 BASE_URL = 'https://github.com/bourne7/bourne7.github.io/blob/master/'
 DEFAULT_CONTENT_DIRS = ('docs', '目录')
 INDEX_MARKER = '<!-- 以上内容都是固定编辑的，下面的内容才会被python脚本替换 -->'

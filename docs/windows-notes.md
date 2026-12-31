@@ -1,11 +1,9 @@
-# Windows使用笔记
-
-2019-02-12
-
+# Windows 使用笔记
+2019-11-04
 
 ## Terminal 配置
 
-https://www.freecodecamp.org/news/windows-terminal-themes-color-schemes-powershell-customize/
+> 参考：[自定义 Windows Terminal 主题和配色](https://www.freecodecamp.org/news/windows-terminal-themes-color-schemes-powershell-customize/)
 
 `font` 在新版中改为嵌套的 `face` / `size`（旧版的 `fontFace` / `fontSize` 已废弃）：
 
@@ -134,33 +132,42 @@ https://www.freecodecamp.org/news/windows-terminal-themes-color-schemes-powershe
 }
 ```
 
-
 ## Chrome
 
 开启额外的分身浏览器
 
+```batch
 "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --user-data-dir="d:\_chrome_user_data"
-
+```
 
 ## Scoop
+
+### 安装 Scoop
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
-
-scoop bucket add extras
-scoop bucket add nerd-fonts
-
-
-# 代理配置
-scoop config proxy 127.0.0.1:7777
-scoop config rm proxy
-
-# 切换 jdk/java
-scoop reset corretto25-jdk
-
 ```
 
+### 添加软件源
+
+```powershell
+scoop bucket add extras
+scoop bucket add nerd-fonts
+```
+
+### 配置代理
+
+```powershell
+scoop config proxy 127.0.0.1:7777
+scoop config rm proxy
+```
+
+### 切换 JDK
+
+```powershell
+scoop reset corretto25-jdk
+```
 
 ## PowerShell 支持 ll
 
@@ -170,8 +177,6 @@ Set-Alias -Name l -Value Get-ChildItem
 ```
 
 `ll` 等价于 `ls`，Windows 上 `ls` 本身就是 `Get-ChildItem` 的别名，所以写成 `Set-Alias ll ls` 也可以。
-
-
 
 ## PowerShell 代理（可迁移配置）
 
@@ -240,7 +245,6 @@ function testproxy {
 . $PROFILE
 ```
 
-
 ## PowerShell 7 与 Windows PowerShell 5.1
 
 Windows 自带的是 **Windows PowerShell 5.1**（`powershell.exe`），它和 **PowerShell 7**（`pwsh.exe`）是两个不同的产品，不是同一个软件的新旧版本：
@@ -284,7 +288,6 @@ $env:PSModulePath = (
 ) -join ';'
 ```
 
-
 ## 列出目录下占用空间最大的文件夹
 
 ```powershell
@@ -300,16 +303,14 @@ Get-ChildItem -Directory | ForEach-Object {
 } | Sort-Object -Property Bytes -Descending | Format-Table -AutoSize
 ```
 
-
 ## Eudic 欧路字典
 
 可以直接修改配置来更改欧路字典的主题和字体。原本这里需要开会员才能做到。
 
-> C:\Users\aac\AppData\Roaming\Francochinois\eudic\config.ini
+配置文件路径：`C:\Users\aac\AppData\Roaming\Francochinois\eudic\config.ini`
 
 ```ini
 ColorStyle=black
 ColorStyle2=sepia 这里填写 Black 或者 Night 就行了
 FontFamily=Maple Mono NF CN
 ```
-

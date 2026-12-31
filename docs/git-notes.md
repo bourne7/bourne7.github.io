@@ -1,17 +1,15 @@
 # Git 笔记
-
-2019-02-02
-
+2019-11-04
 
 ## Git 工作区、暂存区和版本库
 
-> [http://www.runoob.com/git/git-workspace-index-repo.html](http://www.runoob.com/git/git-workspace-index-repo.html)
+> 参考：[Git 工作区、暂存区和版本库](http://www.runoob.com/git/git-workspace-index-repo.html)
 
 我们先来理解下Git 工作区、暂存区和版本库概念
 
-* 工作区：就是你在电脑里能看到的目录。
-* 暂存区：英文叫stage, 或index。一般存放在 ".git目录下" 下的index文件（.git/index）中，所以我们把暂存区有时也叫作索引（index）。
-* 版本库：工作区有一个隐藏目录.git，这个不算工作区，而是Git的版本库。
+- 工作区：就是你在电脑里能看到的目录。
+- 暂存区：英文叫stage, 或index。一般存放在 ".git目录下" 下的index文件（.git/index）中，所以我们把暂存区有时也叫作索引（index）。
+- 版本库：工作区有一个隐藏目录.git，这个不算工作区，而是Git的版本库。
 
   下面这个图展示了工作区、版本库中的暂存区和版本库之间的关系：
 
@@ -37,23 +35,28 @@
 
 ## Http 协议（建议使用）
 
-```sh
-设置
+### 设置全局代理
+
+```bash
 git config --global http.proxy "socks5://127.0.0.1:7777"
 
-取消设置
+# 取消设置
 git config --global --unset http.proxy
+```
 
-只针对 github
+### 仅为 GitHub 设置代理
+
+```bash
 git config --global http.https://github.com.proxy socks5://127.0.0.1:7777
-取消
+
+# 取消设置
 git config --global --unset http.https://github.com.proxy
 ```
 
 针对 Http 协议，建议使用 access token 来获取访问权限，比如可以用 intellij 来生成一个 classic token，然后共享给全局用。
 
-* Window：登录信息会储存在 Control Panel\All Control Panel Items\Credential Manager 里面。
-* Intellij：储存在 ide 内部
+- Window：登录信息会储存在 Control Panel\All Control Panel Items\Credential Manager 里面。
+- Intellij：储存在 ide 内部
 
 如果在intellij 里面使用了网页登陆 github，那么保存的不是 token，而是密码。这个密码也可以选择保存的地方。不过不建议使用这种方式，以为要撤销的话，只能通过改密码来解决。
 
@@ -66,7 +69,8 @@ git config --global --unset http.https://github.com.proxy
 修改 `~/.ssh/config` 文件
 
 在 ~/.ssh 文件夹里面新建一个 config 文件，内容如下：
-```sh
+
+```sshconfig
 # 这里只是个 alias，用于命令行
 Host aaa
     User git
@@ -96,7 +100,7 @@ Host aaa
 
 ## 全局配置样例 .gitconfig
 
-```conf
+```ini
 [user]
 	name = bourne7
 	email = xxx
@@ -120,16 +124,18 @@ Host aaa
 
 目前有3种 clone 的方式，分别是 http, ssh, git。比较方便的还是 https。
 
-```
-//查看当前的仓库连接方式
+### 查看远程仓库
+
+```bash
 git remote -v
 git remote show
 git remote show origin
+```
 
-//然后删除当前的方式
+### 替换远程仓库地址
+
+```bash
 git remote rm origin
-
-// 然后添加新的仓库方式
 git remote add origin git@github.com:myaccount/cocos2d-x.git
 ```
 
@@ -137,34 +143,43 @@ git remote add origin git@github.com:myaccount/cocos2d-x.git
 
 git中存在upstream和downstream, 简言之,当我们把仓库A中某分支x的代码push到仓库B分支y, 此时仓库B的这个分支y就叫做A中x分支的upstream, 而x则被称作y的downstream, 这是一个相对关系, 每一个本地分支都相对地可以有一个远程的upstream分支（注意这个upstream分支可以不同名, 但通常我们都会使用同名分支作为upstream）.
 
-初次提交本地分支,例如 
-```sh
+初次提交本地分支,例如
+
+```bash
 git push origin develop 
 ```
 
 操作, 并不会定义当前本地分支的upstream分支, 我们可以通过
-```sh
+
+```bash
 git branch --set-upstream-to=origin/<branch> develop
-或者
+```
+
+或者在推送时设置：
+
+```bash
 git push --set-upstream origin develop
 ```
 
 关联本地develop分支的upstream分支,另一个更为简洁的方式是初次push时,加入-u参数,例如
-```sh
+
+```bash
 git push -u origin develop
 ```
 
 这个操作在push的同时会指定当前分支的upstream。注意：
-```sh
+
+```ini
 push.default = current
 ```
+
 可以在远程同名分支不存在的情况下自动创建同名分支,有些时候这也是个极其方便的模式,比如初次push你可以直接输入 git push 而不必显示指定远程分支.
 
-## git reset git checkout 
+## git reset git checkout
 
 当前分支下, 如果编辑了文件, 但是需要撤销自己的所有编辑, 回到当前分支的状态的时候, 可以使用以下2种都可以:
 
-```sh
+```bash
 git reset --hard HEAD 1.txt
 git reset --hard HEAD~1
 git checkout 1.txt
@@ -172,9 +187,9 @@ git checkout 1.txt
 
 reset 命令后面有几种参数如下：
 
-* soft 将现有的改动保存到暂存区
-* mix 将现有的改动保存到工作区
-* hard 放弃现在的工作区和暂存区里面的所有改动
+- soft 将现有的改动保存到暂存区
+- mix 将现有的改动保存到工作区
+- hard 放弃现在的工作区和暂存区里面的所有改动
 
 注意使用 reset 的时候，要确认好当前的HEAD指向哪里，当前是否有未commit的内容。
 
@@ -182,7 +197,7 @@ reset 命令后面有几种参数如下：
 
 global 是在用户目录下面，一般建议改这个。System 和 Local 的不建议修改。
 
-```sh
+```bash
 git config --list
 git config --list --system
 git config --list --global
@@ -200,23 +215,23 @@ git config --global user.email "aaa@aaa.com"
 
 下面这3个命令在不同的Git里面有不同的意思，这里选用新的2.X的作为说明。
 
-```sh
-git add <path> 把<path>添加到索引库（<path>可以是文件也可以是目录）
-git add -A 提交所有变化
-git add -u 提交被修改(modified)和被删除(deleted)文件,不包括新文件(new)
-git add . 提交新文件(new)和被修改(modified)文件,不包括被删除(deleted)文件
-git status 可以时刻看见仓库状态,有什么文件被修改被删除等等...
+```bash
+git add <path> # 把<path>添加到索引库（<path>可以是文件也可以是目录）
+git add -A # 提交所有变化
+git add -u # 提交被修改(modified)和被删除(deleted)文件,不包括新文件(new)
+git add . # 提交新文件(new)和被修改(modified)文件,不包括被删除(deleted)文件
+git status # 可以时刻看见仓库状态,有什么文件被修改被删除等等...
 ```
 
 ## git rm
 
-```sh
+```bash
 git rm file_name
 ```
 
 从工作区和暂存区删除，这样提交以后，会彻底删除这个文件。
 
-```sh
+```bash
 git rm --cached file_name
 ```
 
@@ -226,7 +241,7 @@ git rm --cached file_name
 
 好用的二分法来查找某个特定的 commit ，比如当代码被人弄坏了以后，想找到最后一个能用的commit。
 
-```sh
+```bash
 git bisect start
 git bisect good xxxxxx
 git bisect bad xxxxxx
@@ -241,20 +256,26 @@ git bisect reset
 
 推送本地的 new\_feature \(冒号前面的\) 分支到远程origin的 new\_feature \(冒号后面的\) 分支，如果远程没有的话会自动创建。一般来说，最好要保持这2个分支名称一样。
 
-git checkout -b new\_feature git push origin new\_feature:new\_feature
+```bash
+git checkout -b new_feature
+git push origin new_feature:new_feature
+```
 
 ## Git 版本问题
 
 在 cicd 的过程中，需要获取提交的 commitID 和 branch name，搜索到的结果如下：
 
-> https://stackoverflow.com/questions/6245570/how-to-get-the-current-branch-name-in-git
+> <https://stackoverflow.com/questions/6245570/how-to-get-the-current-branch-name-in-git>
 
 If you want to retrieve only the name of the branch you are on, you can do:
-```
+
+```bash
 git rev-parse --abbrev-ref HEAD
 ```
+
 or with Git 2.22 and above:
-```
+
+```bash
 git branch --show-current
 ```
 
@@ -262,27 +283,27 @@ git branch --show-current
 
 实际上又遇到了其他问题：
 
-> https://stackoverflow.com/questions/47098342/jenkinsfile-git-rev-parse-abbrev-ref-head-returns-head
+> <https://stackoverflow.com/questions/47098342/jenkinsfile-git-rev-parse-abbrev-ref-head-returns-head>
 
 这个哥们遇到了一样的问题，我想可能是git使用方式的问题，然后通过远端的 git branch 以后，发现竟然是个 detached HEAD 。在不修改 cicd 的配置和拉取方式的情况下，只能使用 branch 来获取分支号了，指令如下：
 
-> https://stackoverflow.com/questions/13624774/how-to-i-read-the-second-line-of-the-output-of-a-command-into-a-bash-variable
+> <https://stackoverflow.com/questions/13624774/how-to-i-read-the-second-line-of-the-output-of-a-command-into-a-bash-variable>
 
-```
+```bash
 git branch | sed -n 2p
 ```
 
 后来又找到一个比较复杂的写法，但是这个提出来的人自己都觉得这么做有点过于麻烦。
 
-> https://stackoverflow.com/questions/6059336/how-to-find-the-current-git-branch-in-detached-head-state
+> <https://stackoverflow.com/questions/6059336/how-to-find-the-current-git-branch-in-detached-head-state>
 
-```
+```bash
 git show-ref | grep $(git log --pretty=%h -1) | sed 's|.*/\(.*\)|\1|' | sort -u | grep -v HEAD
 ```
 
 所以在这个提问里面，有人提出了下面2条：
 
-```
+```bash
 git log -n 1 --pretty=%d HEAD
 
 git show -s --pretty=%d HEAD
@@ -290,21 +311,23 @@ git show -s --pretty=%d HEAD
 
 然后我在这里找到了关于 pretty 的一些格式化的参数。
 
-https://git-scm.com/docs/pretty-formats
+<https://git-scm.com/docs/pretty-formats>
 
 所以我最后采用了
 
-```
+```bash
 git log -n 1 --pretty='%d %ai'
 ```
 
 ## Oneline and pretty
 
+```bash
 git log -a --pretty=format:"%h%x09%an%x09%ad%x09%s"
+```
 
 ## 双作者：作者后面的星号 asterisk after author
 
-> https://stackoverflow.com/questions/44625270/intellij-idea-asterisk-after-authors-name-in-git-log
+> <https://stackoverflow.com/questions/44625270/intellij-idea-asterisk-after-authors-name-in-git-log>
 
 Every change in GIT (and in the most of modern VCS's) has an author and a committer. The Log shows an author because we respect authorship even if the author of changes doesn't have access to the repo or isn't able to commit code by himself.
 
@@ -312,37 +335,34 @@ Asterisk on the author's name in the Log means that this commit was created by t
 
 There are some common cases when this happens:
 
-* you cherrypicked someone else's commit
-* you rebased branch with someone else's commits
-* you applied .patch file mailed to you by someone else
-* you merged the pull-request via GitHub UI - GitHub does it with its own user but leaves authorship to you.
+- you cherrypicked someone else's commit
+- you rebased branch with someone else's commits
+- you applied .patch file mailed to you by someone else
+- you merged the pull-request via GitHub UI - GitHub does it with its own user but leaves authorship to you.
 
-Use
-```
+查看作者和提交者信息：
+
+```bash
 git log your_hash --pretty=full
 ```
-to show both author names
-
 
 ## unsafe repository 不安全目录问题
 
 Started from Git version: 2.35.3
 
-```
-git config --global --add safe.directory *
-```
-
->https://git-scm.com/docs/git-config/#Documentation/git-config.txt-safedirectory
-```
-These config entries specify Git-tracked directories that are considered safe even if they are owned by someone other than the current user. By default, Git will refuse to even parse a Git config of a repository owned by someone else, let alone run its hooks, and this config setting allows users to specify exceptions, e.g. for intentionally shared repositories (see the --shared option in git-init[1]).
+```bash
+git config --global --add safe.directory '*'
 ```
 
+> These config entries specify Git-tracked directories that are considered safe even if they are owned by someone other than the current user. By default, Git will refuse to even parse a Git config of a repository owned by someone else, let alone run its hooks, and this config setting allows users to specify exceptions, e.g. for intentionally shared repositories (see the --shared option in git-init[1]).
+>
+> 来源：[Git `safe.directory` 文档](https://git-scm.com/docs/git-config/#Documentation/git-config.txt-safedirectory)
 
 ## Git history simplification
 
-> https://docs.microsoft.com/en-us/azure/devops/repos/git/git-log-history-simplification?view=azure-devops
+> <https://docs.microsoft.com/en-us/azure/devops/repos/git/git-log-history-simplification?view=azure-devops>
 
-> https://stackoverflow.com/questions/56553346/git-log-missing-merge-commit-that-undid-a-change
+> <https://stackoverflow.com/questions/56553346/git-log-missing-merge-commit-that-undid-a-change>
 
 Understand Git history simplification
 
@@ -356,27 +376,30 @@ The --full-history flag will give you a more comprehensive file history
 ## Other optional method to view modified parts
 
 full command:
-```sh
+
+```bash
 git log -p -m file.txt
 ```
 
-```
+```text
 --diff-merges=m
 -m
 ```
+
 This option makes diff output for merge commits to be shown in the default format. -m will produce the output only if -p is given as well. The default format could be changed using log.diffMerges configuration parameter, which default value is separate.
 
-
-```
+```text
 --diff-merges=combined
 --diff-merges=c
 -c
 ```
+
 With this option, diff output for a merge commit shows the differences from each of the parents to the merge result simultaneously instead of showing pairwise diff between a parent and the result one at a time. Furthermore, it lists only files which were modified from all parents. -c implies -p.
 
-```
+```text
 --diff-merges=dense-combined
 --diff-merges=cc
 --cc
 ```
+
 With this option the output produced by --diff-merges=combined is further compressed by omitting uninteresting hunks whose contents in the parents have only two variants and the merge result picks one of them without modification. --cc implies -p

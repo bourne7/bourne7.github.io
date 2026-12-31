@@ -1,6 +1,5 @@
 {
     "markdown.styles": [
         ".vscode/markdown-preview.css"
-    ],
-    "workbench.colorTheme": "Solarized Dark"
+    ]
 }

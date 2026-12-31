@@ -1,13 +1,17 @@
 # Linux 笔记
-
-2019-02-02
+2020-01-04
 
 ## nmap 代替 telnet
 
 可以代替 telnet 来检查端口是否开放
 
-```sh
-aac@myhost:/mnt/c/Users/aac$ nmap -p 80 127.0.0.1
+```bash
+nmap -p 80 127.0.0.1
+```
+
+示例输出：
+
+```text
 Starting Nmap 7.80 ( https://nmap.org ) at 2023-05-05 11:09 CST
 Nmap scan report for localhost (127.0.0.1)
 Host is up (0.000041s latency).
@@ -18,27 +22,34 @@ PORT   STATE  SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 0.02 seconds
 ```
 
-
 ## SSH SCP
 
 从 主机A 里面执行 SCP 指令，copy 主机B 的文件到 A
 
-```sh
-# 在 A 里面生成文件
+在主机 A 上生成密钥并将公钥复制到主机 B。
+
+```bash
 ssh-keygen -t rsa [-f identity_file]
 ssh-copy-id -i [identity_file.pub] user@host
+```
 
+再从主机 B 复制目录到主机 A。
+
+```bash
 scp -r user1@192.168.110.8:/data /data
 ```
 
-
 ## fish 配置
 
-> vim ~/.config/fish/config.fish
+编辑 fish 配置文件。
 
+```bash
+vim ~/.config/fish/config.fish
+```
 
-```sh
+在文件中加入以下配置。
 
+```fish
 set fish_prompt_pwd_dir_length 0
 
 alias dockerf='docker compose down ; docker compose pull ; docker compose up -d'
@@ -58,7 +69,7 @@ alias unproxy='set -e http_proxy ; set -e https_proxy'
 
 ### zsh 和 bash
 
-```conf
+```bash
 proxy() {
     export http_proxy=http://127.0.0.1:7777
     export https_proxy=http://127.0.0.1:7777
@@ -80,10 +91,9 @@ testproxy() {
 
 ## WSL 情况下的 proxy and unproxy 快捷指令
 
-
 ### zsh 和 bash
 
-```conf
+```bash
 # =================================================================
 # WSL2 代理自动化配置 (兼容镜像模式与网桥模式)
 # =================================================================
@@ -146,7 +156,7 @@ testproxy() {
 
 将下面内容粘到 ~/.config/fish/config.fish 或单独的脚本中
 
-```shell
+```fish
 function proxy
     # 1. 自动获取宿主机 IP（与 Bash 版本相同的策略）
     set -l host_ip (ip route show | grep default | awk '{print $3}' | head -n 1)
@@ -202,14 +212,11 @@ function testproxy
 end
 ```
 
-
-
-
 ## ssh config
 
 这样可以做到在登陆 ssh 之后，预执行一些命令。
 
-```sh
+```sshconfig
 Host aaa
     User your_linux_user_name
     HostName 172.18.81.111
@@ -222,9 +229,9 @@ Host aaa
 
 ## apt 代理
 
-/etc/apt/apt.conf.d/proxy.conf
+编辑 `/etc/apt/apt.conf.d/proxy.conf`。
 
-```sh
+```ini
 Acquire::http::Proxy "http://127.0.0.1:7777";
 Acquire::https::Proxy "http://127.0.0.1:7777";
 Acquire::socks::Proxy "socks5h://127.0.0.1:1080";
@@ -232,23 +239,29 @@ Acquire::socks::Proxy "socks5h://127.0.0.1:1080";
 
 ## 快速设置桌面背景
 
-```sh
+```bash
 gsettings set org.gnome.desktop.background picture-options 'none'
 gsettings set org.gnome.desktop.background primary-color '#000000'
 ```
 
 ## 给控制台加上颜色
-> https://askubuntu.com/questions/517677/how-do-i-get-a-colored-bash
+
+> <https://askubuntu.com/questions/517677/how-do-i-get-a-colored-bash>
 
 Open ~/.bashrc in text editor and uncomment line:
-```
+
+```bash
 force_color_prompt=yes
 ```
+
 copy this and add it at the end of .bashrc file:
-```
+
+```bash
 PS1='\[\033[1;36m\]\u\[\033[1;31m\]@\[\033[1;32m\]\h:\[\033[1;35m\]\w\[\033[1;31m\]\$\[\033[0m\]'
 ```
-save then execute 
-```
+
+save then execute
+
+```bash
 source ~/.bashrc
 ```
